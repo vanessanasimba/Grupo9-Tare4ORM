@@ -30,11 +30,11 @@ class libroServicio{
     }
 
     public function obtenerLibrosConResenas() {
-        $sql = "SELECT l.idlibro, l.titulo, l.autor, l.anio_publicacion, 
-                       r.id_resena, r.usuario, r.comentario, r.calificacion 
+        $sql = "SELECT l.idlibro, l.titulo, l.autor, l.genero, 
+                       r.idresena, r.usuario, r.comentario, r.calificacion 
                 FROM libro l 
-                LEFT JOIN resena r ON l.id_libro = r.id_libro
-                ORDER BY l.id_libro";
+                LEFT JOIN resena r ON l.idlibro = r.idlibro
+                ORDER BY l.idlibro";
         $stmt = $this->conn->query($sql);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
